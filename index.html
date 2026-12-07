@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40 Estates — таунхауси в Бучі | Admiral Development (концепт першого екрана)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --container: min(1340px, calc(100% - 48px));
+    --gold: linear-gradient(121.75deg, #EAD29F -9.89%, #7E652E 105.4%);
+    --gold-solid:#C9A961;
+    --gold-light:#EAD29F;
+    --ink:#0B0905;
+    --glass: rgba(255,255,255,.10);
+    --glass-border: rgba(255,255,255,.14);
+    --text: rgba(255,255,255,.92);
+    --muted: rgba(255,255,255,.70);
+    --font: "TT Norms Pro", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ink);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+  .hero__bg{position:absolute;inset:0;z-index:-2;background:url("assets/hero.jpg") center 40%/cover no-repeat;transform:scale(1.18);animation:bgIn 2.6s cubic-bezier(.2,.7,.2,1) forwards;will-change:transform}
+  @keyframes bgIn{to{transform:scale(1.04)}}
+  .hero__bg.ready{animation:none;transform:translate3d(var(--px,0),var(--py,0),0) scale(1.04);transition:transform .6s ease-out}
+  .hero__shade{position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(90deg, rgba(8,6,3,.92) 0%, rgba(8,6,3,.78) 30%, rgba(8,6,3,.25) 58%, rgba(8,6,3,0) 75%),
+      linear-gradient(0deg, rgba(8,6,3,.85) 0%, rgba(8,6,3,0) 35%),
+      linear-gradient(180deg, rgba(8,6,3,.55) 0%, rgba(8,6,3,0) 22%);}
+
+  /* header pill — як на основному сайті */
+  .header{position:relative;z-index:5;margin:16px auto 0;width:var(--container);opacity:0;transform:translateY(-24px);animation:headIn .9s .15s cubic-bezier(.2,.7,.2,1) forwards;
+    display:flex;align-items:center;gap:28px;padding:8px 8px 8px 24px;border-radius:900px;
+    background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .logo img{height:32px;display:block}
+  .nav{display:flex;gap:24px;margin-left:8px}
+  .nav a{font-size:16px;font-weight:500;letter-spacing:-.3px;color:rgba(255,255,255,.8);transition:color .2s}
+  .nav a:hover{color:#fff}
+  .header__right{margin-left:auto;display:flex;align-items:center;gap:16px}
+  .phone{font-weight:600;font-size:16px;letter-spacing:-.3px;white-space:nowrap}
+  .socials{display:flex;gap:8px}
+  .soc{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);transition:background .2s, transform .2s}
+  .soc:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+  .soc svg{width:20px;height:20px}
+  .burger{display:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);place-items:center}
+
+  /* content */
+  .hero__body{flex:1;width:var(--container);margin:0 auto;display:flex;align-items:stretch;padding:0 0 40px}
+  .content{width:100%;max-width:720px;display:flex;flex-direction:column}
+  /* лейбл + заголовок + текст + програми — по центру між шапкою і кнопкою */
+  .content__main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:48px 0}
+  h1{font-weight:500;font-size:64px;line-height:.92;letter-spacing:-.055em;
+    color:#fff}
+  h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+  h1 .ln > span{display:block;transform:translateY(110%);animation:lineUp 1s cubic-bezier(.2,.75,.15,1) forwards}
+  h1 .ln:nth-child(2) > span{animation-delay:.12s}
+  h1 .ln:nth-child(3) > span{animation-delay:.24s}
+  h1 .price{margin-top:8px}
+  /* золото переливається */
+  h1 .price > span{background:linear-gradient(100deg,#EAD29F 0%,#B8995A 30%,#FFF3D4 45%,#B8995A 60%,#7E652E 100%);background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:lineUp 1s .24s cubic-bezier(.2,.75,.15,1) forwards, shimmer 5s 1.4s ease-in-out infinite}
+  @keyframes lineUp{to{transform:none}}
+  @keyframes shimmer{0%{background-position:100% 0}50%{background-position:0 0}100%{background-position:100% 0}}
+  @keyframes headIn{to{opacity:1;transform:none}}
+
+  /* лейбл над заголовком */
+  .label{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:#fff;margin-bottom:24px}
+  .label svg{width:16px;height:16px}
+  .label .pulse{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+  /* кнопка: відблиск пробігає кожні кілька секунд */
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;transform:skewX(-20deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 4.5s 2s ease-in-out infinite}
+  @keyframes shine{0%{left:-80px}25%,100%{left:calc(100% + 40px)}}
+  .lead{margin-top:24px;font-size:20px;line-height:1.45;color:var(--muted);max-width:520px;letter-spacing:-.2px}
+
+
+  .cta-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:16px;padding:4px 4px 4px 32px;border-radius:900px;background:var(--gold);
+    color:#000;font-size:20px;font-weight:600;letter-spacing:-.5px;transition:transform .2s, box-shadow .2s;box-shadow:0 10px 40px rgba(201,169,97,.25)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(201,169,97,.38)}
+  .btn__ico{width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#29200B,#130E05);display:grid;place-items:center;transition:transform .3s}
+  .btn:hover .btn__ico{transform:rotate(45deg)}
+  .cta-note{font-size:16px;line-height:1.5;color:var(--muted)}
+  .cta-note b{color:#fff;font-weight:600}
+
+  .programs{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .prog{height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 12px;border-radius:16px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .prog img{height:24px;width:auto;display:block}
+  .prog b{font-size:16px;font-weight:600;letter-spacing:-.02em;color:#fff}
+
+  /* картка об'єкта справа знизу */
+  .obj{position:absolute;right:max(24px, calc((100% - 1340px)/2));bottom:40px;width:340px;padding:12px 12px 16px;border-radius:24px;
+    background:rgba(15,12,7,.55);border:1px solid var(--glass-border);backdrop-filter:blur(16px)}
+  .obj__img{display:block;width:100%;height:128px;object-fit:cover;border-radius:16px;margin-bottom:12px}
+  .obj__top{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+  .obj__name{font-size:24px;font-weight:600;letter-spacing:-.04em}
+  .obj__badge{font-size:12px;font-weight:700;padding:4px 8px;border-radius:900px;background:#2F7A47;color:#fff}
+  .obj p{margin-top:4px;padding:0 4px;font-size:16px;line-height:1.5;color:var(--muted)}
+
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);padding:24px}
+  .modal.open{display:grid}
+  .modal__box{width:min(440px,100%);padding:32px;border-radius:28px;background:#14100A;border:1px solid var(--glass-border);position:relative}
+  .modal__box h3{padding-right:40px;font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1.1}
+  .modal__box p{margin-top:8px;color:var(--muted);font-size:16px}
+  .modal__close{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);font-size:20px}
+  .field{margin-top:16px;width:100%;padding:16px 20px;border-radius:900px;border:1px solid var(--glass-border);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:16px}
+  .field::placeholder{color:rgba(255,255,255,.5)}
+  .modal .btn{margin-top:16px;width:100%;justify-content:space-between}
+  .modal__ok{display:none;margin-top:12px;color:var(--gold-light);font-weight:600}
+
+  /* appear animation */
+  .rise{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.46s}.d5{animation-delay:.58s}.d6{animation-delay:.7s}
+
+  /* ---------- TABLET ---------- */
+  @media (max-width:1180px){
+    h1{font-size:56px}
+    .nav{display:none}
+    .obj{display:none}
+    .burger{display:grid}
+  }
+
+  /* ---------- MOBILE ---------- */
+  @media (max-width:760px){
+    .hero{min-height:auto}
+    .hero__bg{background-image:url("assets/hero-mobile.jpg");background-position:62% top;background-size:auto 62vh;background-color:var(--ink);
+      background-repeat:no-repeat;inset:0 0 auto 0;height:62vh}
+    .hero__shade{background:
+      linear-gradient(180deg, rgba(8,6,3,.55) 0%, rgba(8,6,3,0) 18%, rgba(8,6,3,0) 30%, rgba(8,6,3,.85) 50vh, var(--ink) 62vh)}
+    .header{margin-top:12px;width:calc(100% - 24px);padding:8px 8px 8px 16px;gap:8px}
+    .logo img{height:28px}
+    .phone{display:none}
+    .burger{width:40px;height:40px}
+    .socials{gap:4px}
+    .soc{width:36px;height:36px}
+    .soc svg{width:16px;height:16px}
+    .hero__body{width:calc(100% - 32px);padding:30vh 0 32px;align-items:flex-end}
+    .content__main{flex:none;padding:0 0 24px}
+    h1{font-size:36px;line-height:.96;letter-spacing:-.05em}
+    h1 .price{margin-top:4px}
+    .lead{font-size:16px;margin-top:16px}
+    .cta-row{gap:12px}
+    .btn{width:100%;justify-content:space-between;font-size:16px;padding-left:24px}
+    .btn__ico{width:52px;height:52px}
+    .cta-note{width:100%;text-align:center}
+    .programs{margin-top:24px;gap:8px}
+    .prog{height:40px;padding:0 12px 0 8px;border-radius:12px;gap:8px}
+    .prog img{height:20px}
+    .prog b{font-size:16px}
+    .label{font-size:16px;margin-bottom:16px}
+    .header{padding:8px 8px 8px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}
+    .rise,.header{opacity:1;transform:none} h1 .ln > span{transform:none} .hero__bg{transform:scale(1.04)}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero__bg" role="img" aria-label="Таунхауси 40 Estates у Бучі"></div>
+  <div class="hero__shade"></div>
+
+  <header class="header">
+    <a class="logo" href="https://admiral-dev.com/" aria-label="Admiral Development"><img src="assets/logo.png" alt="Admiral Development"></a>
+    <nav class="nav">
+      <a href="https://admiral-dev.com/about-us/">Про нас</a>
+      <a href="https://admiral-dev.com/our-projects/">Наші об’єкти</a>
+      <a href="https://admiral-dev.com/#conditions">Умови придбання</a>
+      <a href="https://admiral-dev.com/#contacts">Контакти</a>
+    </nav>
+    <div class="header__right">
+      <a class="phone" href="tel:+380980500040">+380 98 050 0040</a>
+      <!-- Соцмережі білими іконками -->
+      <div class="socials">
+        <a class="soc" href="https://www.instagram.com/admiral_dev/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a class="soc" href="https://t.me/Admiral_Development" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5L18 6.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5Z"/></svg></a>
+        <a class="soc" href="https://wa.me/380980500040" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+        <a class="soc" href="viber://chat?number=%2B380980500040" aria-label="Viber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c-4.6 0-8.5 1.2-8.5 8 0 3.6 1 5.6 3 6.8v3.9l2.9-2.7c.9.1 1.7.1 2.6.1 4.6 0 8.5-1.2 8.5-8s-3.9-8.1-8.5-8.1Z"/><path d="M9.2 7.6c.4-.2.8 0 1 .4l.6 1.2c.2.4 0 .8-.3 1.1l-.3.3c.4 1 1.2 1.8 2.2 2.2l.3-.3c.3-.3.7-.5 1.1-.3l1.2.6c.4.2.6.6.4 1-.4.9-1.3 1.4-2.2 1.1a7.2 7.2 0 0 1-4.6-4.6c-.3-.9.2-1.8.6-1.7Z"/><path d="M12.8 6.2a4.2 4.2 0 0 1 3.9 3.9M12.8 8.1a2.3 2.3 0 0 1 2 2"/></svg></a>
+      </div>
+      <button class="burger" aria-label="Меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="hero__body">
+    <div class="content">
+      <!-- Заголовок про вигоду покупця + ціна -->
+      <div class="content__main">
+      <span class="label rise d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg>Генератор у подарунок при оплаті одразу</span>
+
+      <h1><span class="ln"><span>Таунхаус з власною</span></span><span class="ln"><span>ділянкою в Бучі</span></span><span class="ln price"><span>від 950 $ за м²</span></span></h1>
+
+      <p class="lead rise d3">Закрита територія, газ уже заведений у будинок і резервне живлення на випадок відключень.</p>
+
+      <!-- Державні програми: реальні логотипи з сайту + подарунок -->
+      <div class="programs rise d4">
+        <span class="prog"><img src="assets/eoselia-icons.svg" alt=""><b>Оселя</b></span>
+        <span class="prog"><img src="assets/diia-white.svg" alt=""><b>єВідновлення</b></span>
+      </div>
+
+      </div>
+
+      <!-- Одна головна дія -->
+      <div class="cta-row rise d5">
+        <button class="btn" id="openForm">Записатися на перегляд
+          <span class="btn__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBFBFB" stroke-width="2"><path d="M17 7v10M17 7H7m10 0L7 17"/></svg></span>
+        </button>
+        <p class="cta-note">Покажемо будинок <b>щодня з 10:00 до 19:00</b><br>Буча, вул. Захисників України, 139</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="obj rise d6">
+    <img class="obj__img" src="assets/town.jpg" alt="Вулиця котеджного містечка 40 Estates">
+    <div class="obj__top"><span class="obj__name">40 Estates</span><span class="obj__badge">В продажі</span></div>
+    <p>Сучасне котеджне містечко з закритою територією та контролем доступу.</p>
+  </aside>
+</section>
+
+<!-- Форма запису (демо) -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__box" role="dialog" aria-labelledby="mTitle">
+    <button class="modal__close" id="closeForm" aria-label="Закрити">×</button>
+    <h3 id="mTitle">Запис на перегляд 40 Estates</h3>
+    <p>Менеджер передзвонить і підбере зручний час.</p>
+    <form id="form">
+      <input class="field" type="text" placeholder="Ваше ім’я" required>
+      <input class="field" type="tel" placeholder="Ваш номер телефону" required>
+      <button class="btn" type="submit">Надіслати
+        <span class="btn__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBFBFB" stroke-width="2"><path d="M17 7v10M17 7H7m10 0L7 17"/></svg></span>
+      </button>
+      <p class="modal__ok" id="ok">Дякуємо! Це демо-концепт — заявка нікуди не відправляється.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+
+
+  // форма запису
+  const modal = document.getElementById('modal');
+  const openModal = () => { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); modal.querySelector('input').focus(); };
+  const closeModal = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); };
+  document.getElementById('openForm').addEventListener('click', openModal);
+  document.getElementById('closeForm').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); document.getElementById('ok').style.display = 'block'; });
+
+  // легкий паралакс фото за курсором (лише десктоп)
+  const bg = document.querySelector('.hero__bg');
+  bg.addEventListener('animationend', () => bg.classList.add('ready'), {once:true});
+  if (matchMedia('(hover:hover) and (min-width:1024px)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    document.querySelector('.hero').addEventListener('mousemove', e => {
+      const x = (e.clientX / innerWidth - .5) * -18, y = (e.clientY / innerHeight - .5) * -12;
+      bg.style.setProperty('--px', x + 'px'); bg.style.setProperty('--py', y + 'px');
+    });
+  }
+</script>
+</body>
+</html>
